@@ -8,20 +8,15 @@
 
 let div_round_up x y = (x + y - 1) / y
 
-(* Sequences of bytes. We use bigarrays to get typed array in js_of_ocaml *)
-
 module Bytes = struct
-  type t = (int,Bigarray.int8_unsigned_elt,Bigarray.c_layout) Bigarray.Array1.t
-  let _create len = Bigarray.(Array1.create int8_unsigned c_layout len)
-  let create ~len v = let a = _create len in Bigarray.Array1.fill a v; a
-  let length b = Bigarray.Array1.dim b
-  let get = (Bigarray.Array1.get : t -> int -> int)
-  let set = (Bigarray.Array1.set : t -> int -> int -> unit)
-  let copy b = let c = _create (length b) in Bigarray.Array1.blit b c; c
-  let blit ~src si ~dst di ~len =
-    let src = Bigarray.Array1.sub src si len in
-    let dst = Bigarray.Array1.sub dst di len in
-    Bigarray.Array1.blit src dst
+  type t = Bytes.t
+  let _create len = Bytes.create len
+  let create ~len v = let a = _create len in Bytes.fill a 0 len (Char.chr v); a
+  let length b = Bytes.length b
+  let get = Bytes.get_uint8
+  let set = Bytes.set_uint8
+  let copy b = Bytes.copy b
+  let blit ~src si ~dst di ~len = Bytes.blit src si dst di len
 end
 
 (* Sequences of bits. *)

@@ -17,8 +17,7 @@
 (** QR 2D matrices. *)
 module Matrix : sig
 
-  type bits =
-    (int, Bigarray.int8_unsigned_elt, Bigarray.c_layout) Bigarray.Array1.t
+  type bits = Bytes.t
   (** The type for sequence of bits. *)
 
   type t
