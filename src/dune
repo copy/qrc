@@ -1,0 +1,4 @@
+(library
+ (name qrc)
+ (modes melange native)
+ (modules qrc))
